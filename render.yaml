@@ -1,0 +1,16 @@
+# Blueprint для Render: описує веб-сервіс (Docker). База даних — MongoDB Atlas (зовнішня).
+services:
+  - type: web
+    name: library-app
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false            # Render попросить ввести значення під час створення (рядок Atlas)
+      - key: SESSION_SECRET
+        generateValue: true    # випадкове значення генерує Render — у код не потрапляє
+      - key: METRICS_TOKEN
+        generateValue: true
